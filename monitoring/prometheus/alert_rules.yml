@@ -10,11 +10,20 @@ groups:
           summary: "RentiCar Backend no responde"
           description: "El endpoint /actuator/prometheus de renticar-backend lleva mas de 1 minuto inactivo."
 
+      - alert: ElevatedHttpErrorRate
+        expr: sum(rate(http_server_requests_seconds_count{job="renticar-backend",status=~"4..|5.."}[2m])) > 0.05
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Errores HTTP (4xx/5xx) detectados en RentiCar Backend"
+          description: "Se registro una tasa sostenida de errores HTTP en /api/v1 superior al umbral configurado."
+
       - alert: HighHttpServerErrorRate
         expr: sum(rate(http_server_requests_seconds_count{job="renticar-backend",status=~"5.."}[5m])) > 0.05
         for: 2m
         labels:
-          severity: warning
+          severity: critical
         annotations:
           summary: "Errores HTTP 5xx elevados en RentiCar Backend"
           description: "Se detectaron errores de servidor 5xx sostenidos en el backend."
