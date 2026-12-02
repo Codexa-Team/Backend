@@ -14,4 +14,4 @@ COPY provisioning /etc/grafana/provisioning
 EXPOSE 3000
 
 ENTRYPOINT ["/bin/sh", "-c"]
-CMD ["export GF_SERVER_HTTP_PORT=${PORT:-3000}; exec /run.sh"]
+CMD ["mkdir -p /tmp/grafana/data /tmp/grafana/logs /tmp/grafana/plugins && export GF_SERVER_HTTP_PORT=${PORT:-3000} && exec /run.sh"]
